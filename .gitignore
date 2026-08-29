@@ -1,0 +1,16 @@
+# Visual Studio (auto-generated, machine-local)
+.vs/
+*.user
+bin/
+obj/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+*.swp
+
+# Dependencies (if a build is added later)
+node_modules/

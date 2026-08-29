@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pars Construction LLC | Remodeling &amp; New Construction, Bay Area</title>
+<meta name="description" content="Pars Construction LLC is a licensed Bay Area design-build contractor. Kitchen and bathroom remodeling, full-home renovations, new residential construction, ADUs, and commercial projects. CSLB #1108908.">
+<meta name="theme-color" content="#0855AD">
+<meta property="og:title" content="Pars Construction LLC">
+<meta property="og:description" content="Licensed Bay Area design-build contractor. Remodeling, ADUs, and new construction, built right and finished on time.">
+<meta property="og:image" content="./.static/og-image.svg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="./.static/favicon.svg">
+<link rel="apple-touch-icon" href="./.static/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- living background: drifting brand orbs + blueprint grid + cursor spotlight -->
+<div class="bg" aria-hidden="true">
+  <div class="bg__orb bg__orb--1"></div>
+  <div class="bg__orb bg__orb--2"></div>
+  <div class="bg__orb bg__orb--3"></div>
+  <div class="bg__grid" id="bgGrid"></div>
+  <div class="bg__spot" id="bgSpot"></div>
+</div>
+
+<!-- fixed drawing rails (desktop texture) -->
+<aside class="rail rail--l" aria-hidden="true">
+  <span class="rail__brand">PARS CONSTRUCTION LLC</span>
+  <span class="rail__ticks">01 02 03 04 05</span>
+  <span class="rail__sheet" id="railSheet">SHEET A-001</span>
+</aside>
+<aside class="rail rail--r" aria-hidden="true">
+  <span class="rail__brand">DESIGN &middot; BUILD &middot; REMODEL</span>
+  <span class="rail__ticks">BAY AREA &middot; SCALE 1:1</span>
+  <span class="rail__sheet">CSLB #1108908</span>
+</aside>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead" id="masthead">
+  <div class="masthead__in">
+    <a class="brand" data-nav="home" href="#/home" aria-label="Pars Construction LLC, home">
+      <img class="brand__logo" src="./.static/logo.png" alt="Pars Construction LLC" width="1200" height="369">
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav__link" data-nav="home" href="#/home">Home</a>
+      <a class="nav__link" data-nav="services" href="#/services">Services</a>
+      <a class="nav__link" data-nav="projects" href="#/projects">Projects</a>
+      <a class="nav__link" data-nav="about" href="#/about">About</a>
+      <a class="nav__link" data-nav="contact" href="#/contact">Contact</a>
+      <a class="nav__cta" data-nav="contact" href="#/contact">
+        Get a Quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="pages" id="main">
+
+  <!-- ==================== HOME ==================== -->
+  <section class="page is-active" data-page="home">
+    <div class="hero">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <span class="hero__eyebrow">Design &middot; Build &middot; Remodel</span>
+          <h1>Built right.<br>Finished <span class="thin">on time</span><span class="amp">.</span></h1>
+          <p class="hero__lede">Pars Construction is a full-service remodeling and construction company. <b>Kitchens, bathrooms, whole-home renovations, ADUs, and ground-up builds</b>, all handled by one team from first sketch to final walkthrough.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" data-nav="projects" href="#/projects">
+              See Our Work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" data-nav="contact" href="#/contact">Get a Free Quote</a>
+          </div>
+          <dl class="hero__meta">
+            <div><dt>Focus</dt><dd>Remodel + Build</dd></div>
+            <div><dt>Where</dt><dd>Bay Area, CA</dd></div>
+            <div><dt>License</dt><dd>CSLB #1108908</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art">
+          <!-- House elevation, echoing the logo roofline. Draws on load. -->
+          <svg class="hero__plate draw" id="heroDraw" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line drawing of a house">
+            <g stroke="#8E8E8E" stroke-width="1.4" fill="none">
+              <line class="d1" pathLength="1" x1="104" y1="118" x2="104" y2="422"/>
+              <line class="d1" pathLength="1" x1="98" y1="118" x2="110" y2="118"/>
+              <line class="d1" pathLength="1" x1="98" y1="422" x2="110" y2="422"/>
+            </g>
+            <text class="fadein" x="92" y="275" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#8E8E8E" transform="rotate(-90 92 275)">22'-0"</text>
+
+            <g stroke="#15181C" stroke-width="2" fill="none">
+              <line class="d1" pathLength="1" x1="80" y1="422" x2="600" y2="422"/>
+            </g>
+            <g stroke="#C9CFD6" stroke-width="1.4" fill="none">
+              <line class="d2" pathLength="1" x1="120" y1="422" x2="108" y2="436"/>
+              <line class="d2" pathLength="1" x1="150" y1="422" x2="138" y2="436"/>
+              <line class="d2" pathLength="1" x1="180" y1="422" x2="168" y2="436"/>
+              <line class="d2" pathLength="1" x1="500" y1="422" x2="488" y2="436"/>
+              <line class="d2" pathLength="1" x1="530" y1="422" x2="518" y2="436"/>
+              <line class="d2" pathLength="1" x1="560" y1="422" x2="548" y2="436"/>
+            </g>
+
+            <g stroke="#15181C" stroke-width="2" fill="none">
+              <rect class="d2" pathLength="1" x="175" y="225" width="290" height="197"/>
+            </g>
+
+            <g stroke="#15181C" stroke-width="1.8" fill="none">
+              <rect class="d3" pathLength="1" x="205" y="270" width="58" height="58"/>
+              <line class="d3" pathLength="1" x1="234" y1="270" x2="234" y2="328"/>
+              <line class="d3" pathLength="1" x1="205" y1="299" x2="263" y2="299"/>
+              <rect class="d3" pathLength="1" x="377" y="270" width="58" height="58"/>
+              <line class="d3" pathLength="1" x1="406" y1="270" x2="406" y2="328"/>
+              <line class="d3" pathLength="1" x1="377" y1="299" x2="435" y2="299"/>
+              <rect class="d3" pathLength="1" x="292" y="322" width="56" height="100"/>
+              <circle class="d3" pathLength="1" cx="337" cy="372" r="3.4"/>
+            </g>
+
+            <g stroke="#8E8E8E" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <polyline class="d4" pathLength="1" points="150,228 320,120 490,228"/>
+              <rect class="d4" pathLength="1" x="416" y="150" width="26" height="66"/>
+            </g>
+
+            <g stroke="#0855AD" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <polyline class="d6" pathLength="1" points="136,228 306,110 476,228"/>
+            </g>
+
+            <g class="fadein" font-family="'IBM Plex Mono',monospace">
+              <rect x="392" y="440" width="196" height="34" fill="#fff" stroke="#C9CFD6" stroke-width="1"/>
+              <line x1="392" y1="452" x2="588" y2="452" stroke="#C9CFD6" stroke-width="1"/>
+              <line x1="520" y1="452" x2="520" y2="474" stroke="#C9CFD6" stroke-width="1"/>
+              <text x="399" y="449" font-size="8.5" fill="#15181C" font-weight="600" letter-spacing="0.5">PARS CONSTRUCTION LLC</text>
+              <text x="399" y="466" font-size="8" fill="#8E8E8E">RESIDENTIAL ELEVATION</text>
+              <text x="527" y="466" font-size="8" fill="#0855AD" font-weight="600">A-001</text>
+            </g>
+          </svg>
+          <span class="hero__badge">Design + Build</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="homestrip">
+      <div class="wrap">
+        <div class="homestrip__grid">
+          <button class="chip" data-nav="services" data-reveal>
+            <span class="chip__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9V5a2 2 0 012-2h14a2 2 0 012 2v4M7 13h2M7 17h2"/></svg></span>
+            <h3>Kitchen<br>Remodeling</h3><span>S-101</span>
+          </button>
+          <button class="chip" data-nav="services" data-reveal>
+            <span class="chip__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12V6a2 2 0 012-2 2 2 0 012 2M4 12h16v2a5 5 0 01-5 5H9a5 5 0 01-5-5v-2zM7 19l-1 2M17 19l1 2"/></svg></span>
+            <h3>Bathroom<br>Remodeling</h3><span>S-102</span>
+          </button>
+          <button class="chip" data-nav="services" data-reveal>
+            <span class="chip__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6" stroke-linejoin="round"/></svg></span>
+            <h3>Full-Home<br>Remodeling</h3><span>S-103</span>
+          </button>
+          <button class="chip" data-nav="services" data-reveal>
+            <span class="chip__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-5h6v5M8 11h.5M15.5 11h.5" stroke-linejoin="round"/></svg></span>
+            <h3>New Residential<br>Construction</h3><span>S-104</span>
+          </button>
+          <button class="chip" data-nav="services" data-reveal>
+            <span class="chip__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V7l6-3v17M9 21V9l9 3v9M3 21h18M13 15h1M13 18h1M6 12h.5M6 15h.5"/></svg></span>
+            <h3>Commercial<br>Projects</h3><span>S-105</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="band" data-reveal>
+          <div>
+            <h2>Planning a project? Let's talk.</h2>
+            <p>Free consultation and a clear, itemized estimate. No pressure and no vague numbers.</p>
+          </div>
+          <a class="btn btn--light btn--lg" data-nav="contact" href="#/contact">
+            Start a Project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="page" data-page="services">
+    <div class="section">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">S-100 / Services</span>
+          <h2 class="shead__title">What we <span>build &amp; remodel</span></h2>
+        </div>
+
+        <div class="caps" data-reveal>
+          <div class="cap">
+            <div class="cap__n">01 / Design + Build</div>
+            <h3>One team, one contract</h3>
+            <p>Design, permits, and construction under one roof, so nothing gets lost between a designer and a builder who never met.</p>
+            <svg class="cap__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          </div>
+          <div class="cap">
+            <div class="cap__n">02 / Craftsmanship</div>
+            <h3>Finished like it's ours</h3>
+            <p>Clean lines, square corners, and the small details that separate a good remodel from a great one.</p>
+            <svg class="cap__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 7l3 3M3 21l3-1 11-11-2-2L4 18l-1 3zM17 3l4 4-2 2-4-4 2-2z"/></svg>
+          </div>
+          <div class="cap">
+            <div class="cap__n">03 / On schedule</div>
+            <h3>Timelines you can trust</h3>
+            <p>A real schedule up front, steady communication throughout, and a clean site from day one to done.</p>
+            <svg class="cap__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+        </div>
+
+        <div class="svc" style="margin-top:56px">
+          <div class="svc__list">
+            <button class="svc__item active" data-svc="kitchen" data-reveal>
+              <span class="svc__code">S-101</span>
+              <span><span class="svc__name">Kitchen Remodeling</span><span class="svc__sub">Cabinetry &middot; Counters &middot; Tile</span></span>
+              <svg class="svc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="svc__item" data-svc="bath" data-reveal>
+              <span class="svc__code">S-102</span>
+              <span><span class="svc__name">Bathroom Remodeling</span><span class="svc__sub">Showers &middot; Vanities &middot; Waterproofing</span></span>
+              <svg class="svc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="svc__item" data-svc="full" data-reveal>
+              <span class="svc__code">S-103</span>
+              <span><span class="svc__name">Full-Home Remodeling</span><span class="svc__sub">Additions &middot; Layouts &middot; Finishes</span></span>
+              <svg class="svc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="svc__item" data-svc="residential" data-reveal>
+              <span class="svc__code">S-104</span>
+              <span><span class="svc__name">New Residential Construction</span><span class="svc__sub">Custom Homes &middot; ADUs &middot; Framing</span></span>
+              <svg class="svc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="svc__item" data-svc="commercial" data-reveal>
+              <span class="svc__code">S-105</span>
+              <span><span class="svc__name">Commercial Projects</span><span class="svc__sub">Build-outs &middot; TIs &middot; Retail</span></span>
+              <svg class="svc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <aside class="svc__panel" id="svcPanel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="page" data-page="projects">
+    <div class="section">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-200 / Projects</span>
+          <h2 class="shead__title">Recent <span>work</span></h2>
+        </div>
+
+        <!-- Categories. Only New Residential Building is live for now.
+             To switch another one on: remove disabled from its button and
+             add its project block below. -->
+        <div class="filters" data-reveal>
+          <button class="filter active" data-filter="residential">New Residential Building</button>
+          <button class="filter" data-filter="kitchen" disabled>Kitchen Remodeling</button>
+          <button class="filter" data-filter="bath" disabled>Bathroom Remodeling</button>
+          <button class="filter" data-filter="full" disabled>Full-Home Remodeling</button>
+          <button class="filter" data-filter="commercial" disabled>Commercial Projects</button>
+        </div>
+        <p class="filters__note" data-reveal>More categories coming soon</p>
+
+        <div class="proj" data-cat="residential">
+          <div class="proj__head" data-reveal>
+            <div>
+              <div class="proj__eyebrow">New Residential Building</div>
+              <h3 class="proj__title">Detached ADU, ground-up build</h3>
+            </div>
+            <div class="proj__specs">
+              <span class="spec">1 Bed</span>
+              <span class="spec">1 Bath</span>
+              <span class="spec">Full Kitchen</span>
+              <span class="spec">In-Unit Laundry</span>
+              <span class="spec">Permitted</span>
+            </div>
+          </div>
+
+          <!-- ---------- Slideshow ---------- -->
+          <div class="show" id="show" data-reveal>
+            <div class="show__stage" id="showStage" role="region" aria-label="Project photos" tabindex="0">
+
+              <div class="show__slide on" data-stage="Foundation"
+                   data-title="New foundation and underground utilities"
+                   data-desc="Forms set, rebar tied, and concrete placed for the footings, with plumbing and electrical trenched in before the pour.">
+                <img class="show__fill" src="./.static/work/01-foundation.jpg" alt="" aria-hidden="true">
+                <img class="show__img" src="./.static/work/01-foundation.jpg" alt="Concrete forms and rebar set for the new ADU foundation with utility lines trenched alongside">
+              </div>
+
+              <div class="show__slide" data-stage="Framing"
+                   data-title="Walls framed and sheathed"
+                   data-desc="Exterior walls stood, braced, and sheathed, with the roof structure going on over the new slab.">
+                <img class="show__fill" src="./.static/work/02-framing-exterior.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/02-framing-exterior.jpg" alt="Exterior wall framing and sheathing of the ADU with a carpenter working on the roof" loading="lazy">
+              </div>
+
+              <div class="show__slide" data-stage="Framing"
+                   data-title="Interior framing and roof structure"
+                   data-desc="Rafters, headers, and shear bracing from the inside, ready for rough-in, insulation, and drywall.">
+                <img class="show__fill" src="./.static/work/03-framing-interior.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/03-framing-interior.jpg" alt="Interior view of the ADU framing showing rafters, headers, and bracing" loading="lazy">
+              </div>
+
+              <div class="show__slide" data-stage="Finished"
+                   data-title="Kitchen with built-in laundry"
+                   data-desc="Shaker cabinets, quartz counters, a deep stainless sink, and a full-size washer and dryer worked into the run.">
+                <img class="show__fill" src="./.static/work/04-kitchen.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/04-kitchen.jpg" alt="Finished kitchen with gray shaker cabinets, quartz countertops, range, microwave, and in-unit laundry" loading="lazy">
+              </div>
+
+              <div class="show__slide" data-stage="Finished"
+                   data-title="Open kitchen and living area"
+                   data-desc="A skylight and recessed lighting keep the open plan bright, over wide-plank vinyl flooring throughout.">
+                <img class="show__fill" src="./.static/work/05-living-kitchen.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/05-living-kitchen.jpg" alt="Open plan kitchen and living area with skylight, recessed lights, and wood-look flooring" loading="lazy">
+              </div>
+
+              <div class="show__slide" data-stage="Finished"
+                   data-title="Corner bedroom"
+                   data-desc="Three windows on two walls, clean square corners, and matching flooring carried through from the living space.">
+                <img class="show__fill" src="./.static/work/06-bedroom.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/06-bedroom.jpg" alt="Finished bedroom with three windows, white walls, and wood-look plank flooring" loading="lazy">
+              </div>
+
+              <div class="show__slide" data-stage="Finished"
+                   data-title="Full bathroom"
+                   data-desc="Marble-look porcelain tile to the ceiling, a glass tub enclosure, and a shaker vanity with a quartz top.">
+                <img class="show__fill" src="./.static/work/07-bathroom.jpg" alt="" aria-hidden="true" loading="lazy">
+                <img class="show__img" src="./.static/work/07-bathroom.jpg" alt="Finished bathroom with marble-look tile, glass tub enclosure, toilet, and gray shaker vanity" loading="lazy">
+              </div>
+
+              <div class="show__scrim"></div>
+              <div class="show__cap" id="showCap"></div>
+              <div class="show__count" id="showCount">01 / 07</div>
+              <button class="show__expand" id="showExpand" aria-label="View full size">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="show__nav show__nav--prev" id="showPrev" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="show__nav show__nav--next" id="showNext" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="show__bar"><i id="showBar"></i></div>
+            </div>
+
+            <div class="show__thumbs" id="showThumbs" aria-label="Photo thumbnails"></div>
+            <div class="show__dots" id="showDots"></div>
+          </div>
+
+          <div class="proj__body">
+            <div data-reveal>
+              <p>A detached accessory dwelling unit built from the ground up. We started with new footings and underground utilities, framed and sheathed the structure, then finished the interior end to end: kitchen, bathroom, bedroom, living area, and in-unit laundry.</p>
+              <p>Every photo here is from this build, in order, from the first concrete pour through the finished rooms. Permits, inspections, and final sign-off were handled as part of the job.</p>
+            </div>
+            <aside class="proj__scope" data-reveal>
+              <h4>Scope of work</h4>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>New foundation, footings, and utility trenching</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Framing, sheathing, and roof structure</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Electrical, plumbing, and HVAC rough-in</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Kitchen with quartz counters and appliances</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Full tiled bathroom and shaker vanity</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Permits, inspections, and final walkthrough</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="page" data-page="about">
+    <div class="section">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-300 / About</span>
+          <h2 class="shead__title">Who we <span>are</span></h2>
+        </div>
+        <div class="about__cols">
+          <p class="about__lede" data-reveal>A local design-build team that treats your home like <em>our own</em>, and your schedule like it matters.</p>
+          <div data-reveal>
+            <p>Pars Construction handles remodeling and new construction from start to finish: design, permitting, and the build itself. Because it is all one team, you get a single point of contact, a clear plan, and a job site that stays clean and on schedule.</p>
+            <p>From a single bathroom to a ground-up home, we bring the same standard: honest estimates, quality work, and finishes we are proud to put our name on.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section--tint">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-310 / Process</span>
+          <h2 class="shead__title">From first call <span>to final walkthrough</span></h2>
+        </div>
+        <div class="proc">
+          <div class="proc__step lead" data-reveal><div class="proc__n">01</div><h3>Consult</h3><p>We visit, listen, and talk through your goals and budget.</p></div>
+          <div class="proc__step" data-reveal><div class="proc__n">02</div><h3>Design</h3><p>Layouts, materials, and selections that fit the vision.</p></div>
+          <div class="proc__step" data-reveal><div class="proc__n">03</div><h3>Estimate</h3><p>A clear, itemized proposal with no vague numbers.</p></div>
+          <div class="proc__step" data-reveal><div class="proc__n">04</div><h3>Permits</h3><p>We pull the permits and handle the paperwork.</p></div>
+          <div class="proc__step" data-reveal><div class="proc__n">05</div><h3>Build</h3><p>Skilled crews, clean site, steady communication.</p></div>
+          <div class="proc__step" data-reveal><div class="proc__n">06</div><h3>Walkthrough</h3><p>We finish the punch list and hand it back done right.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-320 / Track Record</span>
+          <h2 class="shead__title">Measured by <span>the results</span></h2>
+        </div>
+        <div class="stats" data-reveal>
+          <div class="stat"><div class="stat__num"><span data-count="30">0</span><i>+</i></div><div class="stat__lab">Projects Completed</div><div class="stat__bar"><i></i></div></div>
+          <div class="stat"><div class="stat__num"><span data-count="4">0</span><i>+</i></div><div class="stat__lab">Years in Business</div><div class="stat__bar"><i></i></div></div>
+          <div class="stat"><div class="stat__num"><span data-count="100">0</span><i>%</i></div><div class="stat__lab">Licensed &amp; Insured</div><div class="stat__bar"><i></i></div></div>
+          <div class="stat"><div class="stat__num"><span data-count="5">0</span><i>&#9733;</i></div><div class="stat__lab">Average Rating</div><div class="stat__bar"><i></i></div></div>
+        </div>
+        <div class="badges" data-reveal>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg> CSLB #1108908</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7z"/></svg> Bonded &amp; Insured</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg> Free Estimates</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg> 5-Star Reviewed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section--dark">
+      <div class="wrap quote" data-reveal>
+        <div class="quote__mark">&ldquo;</div>
+        <blockquote>They remodeled our kitchen and two baths, <b>on time and on budget</b>, and the crew treated our home with respect. We'll use them for every project going forward.</blockquote>
+        <cite>Homeowner, Full-Home Remodel</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="page" data-page="contact">
+    <div class="section">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-400 / Questions</span>
+          <h2 class="shead__title">Before you <span>call</span></h2>
+        </div>
+        <div class="faq" data-reveal>
+          <div class="faq__item open">
+            <button class="faq__q" aria-expanded="true"><span class="qn">01</span><span>Do you handle both design and construction?</span><span class="faq__ic"></span></button>
+            <div class="faq__a"><p>Yes, that's the point of a design-build company. Design, permitting, and construction live under one contract, so nothing gets lost in the handoff between a designer and a builder who never met.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span class="qn">02</span><span>Do you offer free estimates?</span><span class="faq__ic"></span></button>
+            <div class="faq__a"><p>We do. We'll visit the space, talk through your goals and budget, and follow up with a clear, itemized proposal, no obligation and no vague numbers.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span class="qn">03</span><span>Do you pull the permits?</span><span class="faq__ic"></span></button>
+            <div class="faq__a"><p>Yes. We handle permitting and inspections as part of the job so you don't have to chase paperwork with the city.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span class="qn">04</span><span>What size projects do you take on?</span><span class="faq__ic"></span></button>
+            <div class="faq__a"><p>Everything from a single bathroom to a full-home renovation or a ground-up build, plus ADUs, commercial build-outs, and tenant improvements.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section--dark" style="padding-top:0">
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-410 / Start a Project</span>
+          <h2 class="shead__title">Tell us what <span>you're building</span></h2>
+        </div>
+        <div class="contact">
+          <form class="form" id="quoteForm" novalidate data-reveal>
+            <div class="form__row">
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000"></div>
+            </div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+            <div class="field"><label for="f-type">Project type</label>
+              <select id="f-type" name="project_type">
+                <option>Kitchen Remodeling</option>
+                <option>Bathroom Remodeling</option>
+                <option>Full-Home Remodeling</option>
+                <option>New Residential Construction / ADU</option>
+                <option>Commercial Project</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-msg">Project details</label><textarea id="f-msg" name="message" placeholder="Tell us a little about the space and what you have in mind."></textarea></div>
+            <button class="btn btn--primary btn--lg" type="submit" style="width:100%;justify-content:center">
+              Request My Free Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </form>
+
+          <div class="info">
+            <div class="info__block">
+              <div class="info__k">Call / Text</div>
+              <div class="info__v"><a href="tel:+16282807226">(628) 280-7226</a></div>
+            </div>
+            <div class="info__block">
+              <div class="info__k">Email</div>
+              <div class="info__v"><a href="mailto:parsconstruction.ca@gmail.com">parsconstruction.ca@gmail.com</a></div>
+            </div>
+            <div class="info__block">
+              <div class="info__k">Service Area</div>
+              <div class="info__v">Bay Area, CA</div>
+            </div>
+            <div class="info__block">
+              <div class="info__k">Hours</div>
+              <div class="info__v">Mon&ndash;Sat &middot; 8AM&ndash;6PM</div>
+            </div>
+
+            <!-- Social profiles: add your real URLs, then delete these comment
+                 markers to switch the row back on.
+            <div class="info__block">
+              <div class="info__k">Follow</div>
+              <div class="socials">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Facebook">Facebook</a>
+              </div>
+            </div>
+            -->
+
+            <!-- ---------- Service-area map: whole Bay Area ---------- -->
+            <div class="map" data-reveal>
+              <div class="map__head">
+                <div>
+                  <div class="info__k" style="margin-bottom:4px">Where we work</div>
+                  <div class="map__title">The whole Bay Area</div>
+                </div>
+                <a class="map__link" id="mapOpen" href="https://www.google.com/maps/place/San+Francisco+Bay+Area,+CA" target="_blank" rel="noopener">
+                  Open in Maps
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <div class="map__cities" id="mapCities">
+                <button class="mapchip on" data-q="San Francisco Bay Area, CA" data-z="9">All Bay Area</button>
+                <button class="mapchip" data-q="Fremont, CA" data-z="12">Fremont</button>
+                <button class="mapchip" data-q="San Jose, CA" data-z="11">San Jose</button>
+                <button class="mapchip" data-q="Oakland, CA" data-z="12">Oakland</button>
+                <button class="mapchip" data-q="San Francisco, CA" data-z="12">San Francisco</button>
+                <button class="mapchip" data-q="Palo Alto, CA" data-z="13">Palo Alto</button>
+                <button class="mapchip" data-q="Hayward, CA" data-z="12">Hayward</button>
+                <button class="mapchip" data-q="Walnut Creek, CA" data-z="12">Walnut Creek</button>
+              </div>
+              <div class="map__frame">
+                <iframe id="mapFrame" title="Pars Construction service area map"
+                  src="https://www.google.com/maps?q=San+Francisco+Bay+Area,+CA&z=9&output=embed"
+                  loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+              <div class="map__foot">Based in Fremont &middot; Serving the greater Bay Area</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb__close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lb__cap" id="lbCap"></div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img class="foot__logo" src="./.static/logo-light.png" alt="Pars Construction LLC">
+        <p>Design-build remodeling, ADUs, and new construction for homes and businesses across the Bay Area.</p>
+      </div>
+      <div class="foot__col">
+        <h4>Explore</h4>
+        <a data-nav="home" href="#/home">Home</a>
+        <a data-nav="services" href="#/services">Services</a>
+        <a data-nav="projects" href="#/projects">Projects</a>
+        <a data-nav="about" href="#/about">About</a>
+        <a data-nav="contact" href="#/contact">Contact</a>
+      </div>
+      <div class="foot__col">
+        <h4>Services</h4>
+        <a data-nav="services" href="#/services">Kitchen Remodeling</a>
+        <a data-nav="services" href="#/services">Bathroom Remodeling</a>
+        <a data-nav="services" href="#/services">Full-Home Remodeling</a>
+        <a data-nav="services" href="#/services">New Construction &amp; ADUs</a>
+        <a data-nav="services" href="#/services">Commercial</a>
+      </div>
+      <div class="foot__col">
+        <h4>Contact</h4>
+        <a href="tel:+16282807226">(628) 280-7226</a>
+        <a href="mailto:parsconstruction.ca@gmail.com">parsconstruction.ca@gmail.com</a>
+        <a data-nav="contact" href="#/contact">Fremont, CA &middot; Bay Area</a>
+        <a data-nav="contact" href="#/contact">Mon&ndash;Sat, 8&ndash;6</a>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; <span id="year">2025</span> Pars Construction LLC. All rights reserved.</span>
+      <span>CSLB #1108908 &middot; Bonded &amp; Insured</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

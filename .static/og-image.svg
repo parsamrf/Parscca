@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="'IBM Plex Mono', monospace">
+  <rect width="1200" height="630" fill="#F5F8FC"/>
+  <g opacity="0.5" stroke="#C9CFD6" stroke-width="1">
+    <path d="M0 46H1200M0 584H1200M52 0V630M1148 0V630"/>
+  </g>
+  <polyline points="96,250 150,196 204,250" fill="none" stroke="#8E8E8E" stroke-width="7" stroke-linejoin="round"/>
+  <polyline points="118,262 172,208 226,262" fill="none" stroke="#0855AD" stroke-width="7" stroke-linejoin="round"/>
+  <text x="120" y="360" font-size="86" font-weight="800" fill="#15181C" font-family="Archivo, sans-serif" letter-spacing="-1">PARS CONSTRUCTION</text>
+  <text x="124" y="430" font-size="34" fill="#0855AD" font-family="Archivo, sans-serif" font-weight="700" letter-spacing="6">LLC</text>
+  <text x="120" y="500" font-size="24" fill="#4C555F" letter-spacing="2">REMODELING · ADUs · NEW CONSTRUCTION — BAY AREA, CA</text>
+  <text x="1096" y="556" font-size="18" fill="#0855AD" text-anchor="end" letter-spacing="2">CSLB #1108908</text>
+</svg>
