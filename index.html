@@ -480,139 +480,35 @@
     </div>
 
     <div class="section section--dark" style="padding-top:0">
-  <div class="wrap">
-
-    <div class="shead" data-reveal>
-      <span class="shead__tag">A-410 / Start a Project</span>
-      <h2 class="shead__title">
-        Tell us what <span>you're building</span>
-      </h2>
-    </div>
-
-    <div class="contact">
-
-      <form class="form" id="quoteForm" data-reveal>
-
-        <div class="form__row">
-
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input
-              id="f-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              placeholder="Your name"
-              required
-            >
-          </div>
-
-          <div class="field">
-            <label for="f-phone">Phone</label>
-            <input
-              id="f-phone"
-              name="phone"
-              type="tel"
-              autocomplete="tel"
-              placeholder="(000) 000-0000"
-              required
-            >
-          </div>
-
+      <div class="wrap">
+        <div class="shead" data-reveal>
+          <span class="shead__tag">A-410 / Start a Project</span>
+          <h2 class="shead__title">Tell us what <span>you're building</span></h2>
         </div>
-
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input
-            id="f-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            placeholder="you@email.com"
-            required
-          >
-        </div>
-
-        <div class="field">
-          <label for="f-type">Project type</label>
-
-          <select
-            id="f-type"
-            name="project_type"
-            required
-          >
-            <option value="Kitchen Remodeling">
-              Kitchen Remodeling
-            </option>
-
-            <option value="Bathroom Remodeling">
-              Bathroom Remodeling
-            </option>
-
-            <option value="Full-Home Remodeling">
-              Full-Home Remodeling
-            </option>
-
-            <option value="New Residential Construction / ADU">
-              New Residential Construction / ADU
-            </option>
-
-            <option value="Commercial Project">
-              Commercial Project
-            </option>
-
-            <option value="Something Else">
-              Something Else
-            </option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="f-msg">Project details</label>
-
-          <textarea
-            id="f-msg"
-            name="message"
-            placeholder="Tell us a little about the space and what you have in mind."
-            required
-          ></textarea>
-        </div>
-
-        <button
-          class="btn btn--primary btn--lg"
-          id="quoteSubmit"
-          type="submit"
-          style="width:100%; justify-content:center"
-        >
-          <span id="quoteSubmitText">Request My Free Quote</span>
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </button>
-
-        <p
-          class="form__status"
-          id="formStatus"
-          role="status"
-          aria-live="polite"
-        ></p>
-
-      </form>
-
-    </div>
-  </div>
-</div>
+        <div class="contact">
+          <form class="form" id="quoteForm" novalidate data-reveal>
+            <div class="form__row">
+              <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000"></div>
+            </div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+            <div class="field"><label for="f-type">Project type</label>
+              <select id="f-type" name="project_type">
+                <option>Kitchen Remodeling</option>
+                <option>Bathroom Remodeling</option>
+                <option>Full-Home Remodeling</option>
+                <option>New Residential Construction / ADU</option>
+                <option>Commercial Project</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-msg">Project details</label><textarea id="f-msg" name="message" placeholder="Tell us a little about the space and what you have in mind."></textarea></div>
+            <button class="btn btn--primary btn--lg" type="submit" style="width:100%;justify-content:center">
+              Request My Free Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </form>
 
           <div class="info">
             <div class="info__block">
@@ -728,111 +624,77 @@
   </div>
 </footer>
 
+<!-- EmailJS Browser SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Existing website JavaScript -->
 <script src="./js/main.js"></script>
-</body>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+<!-- EmailJS quote form handler -->
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-
-    // ---------------------------------------------------------
-    // EMAILJS CONFIGURATION
-    // ---------------------------------------------------------
-
-    emailjs.init({
-      publicKey: "TJd3vhrxSw00TffGN"
-    });
-
-    const SERVICE_ID = "service_1uuhqwn";
-    const TEMPLATE_ID = "template_twl7obm";
-
-
-    // ---------------------------------------------------------
-    // FORM ELEMENTS
-    // ---------------------------------------------------------
-
-    const quoteForm = document.getElementById("quoteForm");
-    const formStatus = document.getElementById("formStatus");
-    const submitButton = document.getElementById("quoteSubmit");
-    const submitText = document.getElementById("quoteSubmitText");
-
-
-    // ---------------------------------------------------------
-    // FORM SUBMISSION
-    // ---------------------------------------------------------
-
-    quoteForm.addEventListener("submit", async function (event) {
-
-      event.preventDefault();
-
-
-      // -------------------------------------------------------
-      // Validate form
-      // -------------------------------------------------------
-
-      if (!quoteForm.checkValidity()) {
-        quoteForm.reportValidity();
-        return;
-      }
-
-
-      // -------------------------------------------------------
-      // Sending state
-      // -------------------------------------------------------
-
-      submitButton.disabled = true;
-      submitText.textContent = "Sending...";
-
-      formStatus.textContent = "Sending your request...";
-
-
-      try {
-
-        // -----------------------------------------------------
-        // Send form through EmailJS
-        // -----------------------------------------------------
-
-        await emailjs.sendForm(
-          SERVICE_ID,
-          TEMPLATE_ID,
-          quoteForm
-        );
-
-
-        // -----------------------------------------------------
-        // Success
-        // -----------------------------------------------------
-
-        formStatus.textContent =
-          "Thank you! Your quote request has been sent. We will be in touch soon.";
-
-        quoteForm.reset();
-
-
-      } catch (error) {
-
-        // -----------------------------------------------------
-        // Error
-        // -----------------------------------------------------
-
-        console.error("EmailJS Error:", error);
-
-        formStatus.textContent =
-          "Sorry, we could not send your request. Please try again or contact us directly.";
-
-      } finally {
-
-        // -----------------------------------------------------
-        // Restore button
-        // -----------------------------------------------------
-
-        submitButton.disabled = false;
-        submitText.textContent = "Request My Free Quote";
-
-      }
-
-    });
-
+(function () {
+  emailjs.init({
+    publicKey: "TJd3vhrxSw00TffGN"
   });
+
+  const quoteForm = document.getElementById("quoteForm");
+  const formStatus = document.getElementById("formStatus");
+
+  if (!quoteForm || !formStatus) return;
+
+  quoteForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    // Prevent any older/demo submit handler in main.js from also running.
+    event.stopImmediatePropagation();
+
+    const name = document.getElementById("f-name").value.trim();
+    const phone = document.getElementById("f-phone").value.trim();
+    const email = document.getElementById("f-email").value.trim();
+    const message = document.getElementById("f-msg").value.trim();
+
+    if (!name || !phone || !email || !message) {
+      formStatus.textContent = "Please complete all fields before submitting.";
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+      formStatus.textContent = "Please enter a valid email address.";
+      return;
+    }
+
+    const submitButton = quoteForm.querySelector('button[type="submit"]');
+    const originalButtonHTML = submitButton.innerHTML;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    formStatus.textContent = "Sending your request...";
+
+    try {
+      await emailjs.sendForm(
+        "service_1uuhqwn",
+        "template_twl7obm",
+        quoteForm
+      );
+
+      formStatus.textContent =
+        "Thank you! Your quote request has been sent. We will be in touch soon.";
+
+      quoteForm.reset();
+    } catch (error) {
+      console.error("EmailJS error:", error);
+
+      formStatus.textContent =
+        "Sorry, we could not send your request. Please call, text, or email us directly.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalButtonHTML;
+    }
+  }, true);
+})();
 </script>
+
+</body>
 </html>
